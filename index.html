@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PDF 清晰度增强</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <div>
+          <h1>PDF 清晰度增强</h1>
+          <span id="status-badge" class="status-badge">待处理</span>
+        </div>
+      </header>
+
+      <main class="app-shell">
+        <section class="control-panel" aria-label="任务设置">
+          <div class="field-group">
+            <label>输入 PDF</label>
+            <button id="select-input" class="command-button" type="button">选择文件</button>
+            <div id="input-path" class="path-field">未选择</div>
+          </div>
+
+          <div class="field-group">
+            <label>输出 PDF</label>
+            <button id="select-output" class="command-button secondary" type="button">保存位置</button>
+            <div id="output-path" class="path-field">未选择</div>
+          </div>
+
+          <div class="field-group">
+            <label for="dpi-input">DPI</label>
+            <div class="range-row">
+              <input id="dpi-input" type="range" min="150" max="400" step="50" value="200" />
+              <output id="dpi-value" for="dpi-input">200</output>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="start-button" class="primary-button" type="button">开始处理</button>
+            <button id="cancel-button" class="ghost-button" type="button" disabled>停止</button>
+          </div>
+        </section>
+
+        <section class="work-panel" aria-label="处理进度">
+          <div class="summary-row">
+            <div>
+              <span class="section-label">进度</span>
+              <strong id="progress-label">0%</strong>
+            </div>
+            <button id="open-output" class="ghost-button" type="button" disabled>打开输出</button>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+
+          <div class="stage-grid">
+            <div class="stage-cell" data-stage="export">
+              <div class="stage-head">
+                <span>导出</span>
+                <strong id="export-count">0/0</strong>
+              </div>
+              <div class="stage-progress-track" aria-hidden="true">
+                <div id="export-fill" class="stage-progress-fill export-fill"></div>
+              </div>
+            </div>
+            <div class="stage-cell" data-stage="enhance">
+              <div class="stage-head">
+                <span>增强</span>
+                <strong id="enhance-count">0/0</strong>
+              </div>
+              <div class="stage-progress-track" aria-hidden="true">
+                <div id="enhance-fill" class="stage-progress-fill enhance-fill"></div>
+              </div>
+            </div>
+            <div class="stage-cell" data-stage="merge">
+              <div class="stage-head">
+                <span>合并</span>
+                <strong id="merge-count">0/0</strong>
+              </div>
+              <div class="stage-progress-track" aria-hidden="true">
+                <div id="merge-fill" class="stage-progress-fill merge-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-strip">
+            <div>
+              <span>页数</span>
+              <strong id="page-count">-</strong>
+            </div>
+            <div>
+              <span>大小</span>
+              <strong id="file-size">-</strong>
+            </div>
+          </div>
+
+          <pre id="log-output" class="log-output"></pre>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

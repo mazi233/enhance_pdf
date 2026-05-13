@@ -1,0 +1,19 @@
+[package]
+name = "enhance-pdf-desktop"
+version = "0.1.0"
+description = "Desktop PDF scan enhancement app"
+authors = ["local"]
+edition = "2021"
+
+[lib]
+name = "enhance_pdf_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-shell = "2"
