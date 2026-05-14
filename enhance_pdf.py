@@ -48,7 +48,13 @@ def default_output_path(input_pdf: Path) -> Path:
 
 
 def emit_json(event: dict[str, Any]) -> None:
-    print(json.dumps(event, ensure_ascii=False), flush=True)
+    # Write raw UTF-8 bytes to avoid Windows ANSI encoding issues.
+    # Tauri's shell plugin always decodes sidecar stdout as UTF-8;
+    # on Windows, Python's print() encodes to the console code page
+    # (e.g. cp936 for Chinese Windows) when stdout is a pipe.
+    data = json.dumps(event, ensure_ascii=False) + "\n"
+    sys.stdout.buffer.write(data.encode("utf-8"))
+    sys.stdout.buffer.flush()
 
 
 def emit_text(event: dict[str, Any]) -> None:
