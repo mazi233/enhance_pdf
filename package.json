@@ -9,7 +9,10 @@
     "tauri": "tauri",
     "tauri:dev": "tauri dev",
     "tauri:build": "tauri build",
-    "build:sidecar": "node scripts/build-python-sidecar.mjs"
+    "build:sidecar": "node scripts/build-python-sidecar.mjs",
+    "check:windows-sidecar": "node scripts/check-windows-sidecar.mjs",
+    "tauri:build:windows-x64-cross": "pnpm run check:windows-sidecar && pnpm exec tauri build --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis",
+    "release:windows-x64-native": "pnpm run build:sidecar && pnpm exec tauri build --target x86_64-pc-windows-msvc --bundles nsis"
   },
   "dependencies": {
     "@tauri-apps/api": "^2.0.0",
